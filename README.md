@@ -175,3 +175,18 @@ Converted 2026-10-06 on SDSC Voyager (Kubernetes jobs) by the iEEG-NEMAR campaig
 API, and every bitstream's MD5 matched the repository checksum. See `sourcedata/provenance.json`. Paper
 details were taken from the published version deposited at hdl:10230/43557 (repository full-text extraction)
 and from the UPF NTSA download page.
+
+## Units (version 1.0.3)
+
+This section corrects the text above; the text above is kept as published.
+
+The stored values are the microvolt values plotted in the paper. Fig. 1 (p. 046206-4, "Exemplary pairs of
+nonfocal signal pairs (a–c) and focal signal pairs (d–f)") has the y-axis label "EEG amplitudes [µV]". Its
+panels are `acq-nonfocal` runs 2803, 2825 and 2827 (a–c) and `acq-focal` runs 2454, 2649 and 2554 (d–f). The
+plotted traces equal the stored values (correlation >= 0.98, fitted scale 0.984 to 1.002 µV per stored unit;
+receipt: `code/receipts/2026-10-22_units-fig1.md`).
+
+Channel `units` stay `n/a` because the unchanged BrainVision headers give unit `n/a` with resolution 1. MNE
+therefore reads the stored numbers unscaled and without a unit; a `µV` entry in `channels.tsv` would make
+MNE-BIDS label these unscaled numbers as volts. Treat the values as µV and multiply by 1e-6 to get volts, also
+in the loading example above.
